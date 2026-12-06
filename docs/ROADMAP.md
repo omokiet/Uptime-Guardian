@@ -60,10 +60,11 @@
 | **CI/CD Pipeline (GitHub)** | GitHub Actions PR #1 checks | 3 Ubuntu jobs (Backend, Frontend, Compose) with green checkmarks | **VERIFIED (PR #1)** |
 | **PostgreSQL Partitioning** | `psql -c "\d+ check_results"` | `Partition key: RANGE (created_at)` & child weekly tables | **VERIFIED (100%)** |
 | **k6 Load Benchmark** | `k6 run tests/load/k6_benchmark.js` | 24,254 iterations completed; single-node ~200 RPS baseline | **VERIFIED (Baseline)** |
-| **Infrastructure as Code** | `terraform validate` | Zero syntax/validation errors | **PENDING** |
+| **Infrastructure as Code** | `terraform validate` & `terraform test` | 0 syntax errors; `1 passed, 0 failed` (mock provider) | **VERIFIED (100%)** |
 
-- [ ] **Infrastructure as Code (Terraform):**
-  - Declarative `.tf` configuration for VPS compute instances, cloud firewall rules, and DNS A-records.
+- [x] **Infrastructure as Code (Terraform):**
+  - Declarative `.tf` configuration (`terraform/`) for DigitalOcean Droplet, Cloud Firewall rules (ports 22, 80, 443), and DNS A-record.
+  - *Evidence:* `terraform fmt -check -recursive`, `terraform validate`, and `terraform test` passed; integrated into `.github/workflows/ci.yml` (`terraform-validation`).
 - [x] **Production Reverse Proxy & TLS Automation:**
   - Production Docker Compose configuration with restart policies, container healthchecks, and volume persistence.
   - Caddy reverse proxy with automated TLS certificate handling (internal TLS for local/staging, Let's Encrypt ready).
