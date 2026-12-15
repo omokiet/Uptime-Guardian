@@ -60,10 +60,11 @@
 | **CI/CD Pipeline (GitHub)** | Kiểm tra checks của PR #1 | 3 runner Ubuntu (Backend, Frontend, Compose) hiện tích xanh | **ĐÃ XÁC MINH (PR #1)** |
 | **PostgreSQL Partitioning** | `psql -c "\d+ check_results"` | `Partition key: RANGE (created_at)` & các partition tuần | **ĐÃ XÁC MINH (100%)** |
 | **k6 Load Benchmark** | `k6 run tests/load/k6_benchmark.js` | Hoàn thành 24.254 iterations; baseline đơn node ~200 RPS | **ĐÃ XÁC MINH (Baseline)** |
-| **Hạ tầng dạng mã (IaC)** | `terraform validate` | 0 lỗi cú pháp/cấu hình | **CHƯA TRIỂN KHAI** |
+| **Hạ tầng dạng mã (IaC)** | `terraform validate` & `terraform test` | 0 lỗi cú pháp; `1 passed, 0 failed` (mock provider) | **ĐÃ XÁC MINH (100%)** |
 
-- [ ] **Hạ Tầng Dạng Mã (Terraform):**
-  - Cấu hình `.tf` khai báo máy chủ VPS, tường lửa cloud firewall và bản ghi DNS A-record.
+- [x] **Hạ Tầng Dạng Mã (Terraform):**
+  - Cấu hình `.tf` (`terraform/`) khai báo DigitalOcean Droplet, tường lửa cloud firewall (port 22, 80, 443) và bản ghi DNS A-record.
+  - *Bằng chứng:* `terraform fmt -check -recursive`, `terraform validate`, và `terraform test` đều pass; đã tích hợp job `terraform-validation` vào `.github/workflows/ci.yml`.
 - [x] **Reverse Proxy & Tự Động Hóa TLS:**
   - Docker Compose production với restart policies, container healthcheck và volume lưu trữ bền vững.
   - Reverse proxy Caddy tự động quản lý TLS (internal TLS cho môi trường local/staging, sẵn sàng Let's Encrypt).
